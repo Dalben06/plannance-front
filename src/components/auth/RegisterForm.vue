@@ -11,6 +11,8 @@ import { useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/yup';
 import * as yup from 'yup';
 import { BaseButton } from '@/components/base';
+import { createUser } from '@/api/user';
+import { authenticateWithVanillaAccount } from '@/api/auth';
 
 const registrationSchema = toTypedSchema(
   yup.object({
@@ -43,8 +45,15 @@ const [acceptTerms] = defineRegisterField('acceptTerms');
 const router = useRouter();
 const auth = useAuthStore();
 const onRegister = handleRegisterSubmit(async (values) => {
-  auth.setUser({ id: 'u-' + Date.now(), name: values.name, email: values.email });
-  router.push({ path: '/calendar' }).catch(() => { });
+  await createUser({
+    name: values.name,
+    email: values.email,
+    password: values.password,
+  });
+
+  const authUser = await authenticateWithVanillaAccount(values.email, values.password);
+  auth.setSession(authUser);
+  await router.push({ path: '/calendar' });
 });
 
 

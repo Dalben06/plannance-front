@@ -4,6 +4,7 @@ import { useAuthStore } from '../../../src/stores/auth';
 
 describe('auth store', () => {
   beforeEach(() => {
+    localStorage.clear();
     setActivePinia(createPinia());
   });
 
@@ -40,14 +41,30 @@ describe('auth store', () => {
     expect(store.isAuthenticated).toBe(false);
   });
 
-  it('loginAsDemo sets a demo user with expected fields and calls setUser', () => {
+  it('setSession stores the access token and authenticated user', () => {
     const store = useAuthStore();
 
-    store.loginAsDemo();
+    store.setSession({
+      accessToken: 'app-token',
+      expiresIn: 3600,
+      tokenType: 'Bearer',
+      user: {
+        id: 'google-1',
+        email: 'test@example.com',
+        name: 'Test User',
+        picture: 'https://example.com/avatar.png',
+        emailVerified: true,
+      },
+    });
 
-    expect(store.user).not.toBeNull();
-    expect(store.user?.id).toBe('demo');
-    expect(store.user?.email).toBe('demo@plannance.app');
-    expect(store.isAuthenticated).toBe(true);
+    expect(store.accessToken).toBe('app-token');
+    expect(store.user).toEqual({
+      id: 'google-1',
+      email: 'test@example.com',
+      name: 'Test User',
+      avatarUrl: 'https://example.com/avatar.png',
+    });
+    expect(localStorage.getItem('access_token')).toBe('app-token');
+    expect(localStorage.getItem('auth_user')).toContain('test@example.com');
   });
 });

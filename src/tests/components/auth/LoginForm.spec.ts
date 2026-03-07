@@ -8,8 +8,7 @@ const mockPush = vi.fn(() => Promise.resolve());
 vi.mock('vue-router', () => ({ useRouter: () => ({ push: mockPush }) }));
 
 const mockSetUser = vi.fn();
-const mockLoginAsDemo = vi.fn();
-vi.mock('@/stores/auth', () => ({ useAuthStore: () => ({ setUser: mockSetUser, loginAsDemo: mockLoginAsDemo }) }));
+vi.mock('@/stores/auth', () => ({ useAuthStore: () => ({ setUser: mockSetUser }) }));
 
 type LastForm = { emailRef: Ref<string>; passwordRef: Ref<string>; errors: Ref<Record<string, string>>; isSubmitting: Ref<boolean> } | undefined;
 let lastForm: LastForm;
@@ -48,7 +47,6 @@ describe('LoginForm.vue', () => {
     // clear mocks
     mockPush.mockClear();
     mockSetUser.mockClear();
-    mockLoginAsDemo.mockClear();
     lastForm = undefined;
   });
 
@@ -97,29 +95,4 @@ describe('LoginForm.vue', () => {
     expect(mockPush).toHaveBeenCalledWith({ path: '/calendar' });
   });
 
-  it('login as guest calls auth.loginAsDemo and navigates', async () => {
-    const wrapper = mount(LoginForm, makeStubs());
-
-    const guestBtn = wrapper.findAll('button').find((b) => b.text().includes('Log in as guest'));
-    expect(guestBtn).toBeTruthy();
-    await guestBtn!.trigger('click');
-
-    expect(mockLoginAsDemo).toHaveBeenCalled();
-    expect(mockPush).toHaveBeenCalledWith({ path: '/calendar' });
-  });
-
-  // it('displays validation errors from vee-validate', async () => {
-  //   const wrapper = mount(LoginForm, makeStubs());
-  //   const last = lastForm;
-  //   expect(last).toBeDefined();
-
-  //   // simulate validation errors
-  //   last!.errors.value = { email: 'Invalid email', password: 'Too short' };
-  //   await nextTick();
-
-  //   const errs = wrapper.findAll('.err').map((n) => n.text());
-  //   // At least one of the err spans should contain the email error
-  //   expect(errs.join(' ')).toContain('Invalid email');
-  //   expect(errs.join(' ')).toContain('Too short');
-  // });
 });
