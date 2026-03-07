@@ -5,6 +5,7 @@ import {
 } from '@heroicons/vue/24/outline';
 import LoginForm from '@/components/auth/LoginForm.vue';
 import RegisterForm from '@/components/auth/RegisterForm.vue';
+import GoogleAuth from '@/components/auth/GoogleAuth.vue';
 
 type Tab = 'login' | 'register';
 
@@ -52,6 +53,7 @@ function switchTab(newTab: Tab) {
 
         </div>
 
+        <GoogleAuth></GoogleAuth>
         <!-- Tabs -->
         <div class="mt-6 grid grid-cols-2 rounded-2xl border border-white/10 bg-black/20 p-1">
           <button type="button" class="rounded-xl px-3 py-2 text-sm font-extrabold transition
@@ -75,4 +77,3 @@ function switchTab(newTab: Tab) {
     </div>
   </main>
 </template>
-<style scoped></style>

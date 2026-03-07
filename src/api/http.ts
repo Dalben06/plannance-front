@@ -47,6 +47,7 @@ http.interceptors.response.use(
     if (status === 401) {
       // You can also emit an event, call a store, or redirect
       localStorage.removeItem('access_token');
+      localStorage.removeItem('auth_user');
       // window.location.href = '/login';
     }
 

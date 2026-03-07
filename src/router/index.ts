@@ -47,19 +47,19 @@ export const router = createRouter({
   history: createWebHistory(),
   routes,
 });
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to) => {
   const authStore = useAuthStore();
+  await authStore.hydrateSession();
   const requiresAuth = to.matched.some(record => record.meta.requiresAuth);
-  const isAuthenticated = authStore.isAuthenticated; // Get the auth status
+  const isAuthenticated = authStore.isAuthenticated;
 
   if (requiresAuth && !isAuthenticated) {
-    // If the route requires auth and the user is not authenticated, redirect to the login page
-    next({ name: 'auth' });
-  } else if (to.name === 'auth' && isAuthenticated) {
-    // Optional: Prevent logged-in users from accessing the login page
-    next({ name: 'calendar' });
-  } else {
-    // Otherwise, allow navigation to proceed
-    next();
+    return { name: 'auth' };
   }
+
+  if (to.name === 'auth' && isAuthenticated) {
+    return { name: 'calendar' };
+  }
+
+  return true;
 });

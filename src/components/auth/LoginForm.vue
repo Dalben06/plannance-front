@@ -34,12 +34,6 @@ const onLogin = handleLoginSubmit((values) => {
   router.push({ path: '/calendar' }).catch(() => { });
 });
 
-const onLoginAsGuest = () => {
-  // Implement guest login logic here
-  auth.loginAsDemo();
-  router.push({ path: '/calendar' }).catch(() => { });
-};
-
 </script>
 
 <template>
@@ -74,11 +68,6 @@ const onLoginAsGuest = () => {
      class="w-full justify-center bg-slate-900 text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(96,165,250,0.5)] rounded-lg px-4 py-2 font-extrabold text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
       :disabled="isSubmitting">
       Log in
-    </base-button>
-    <base-button style="background: linear-gradient(135deg, rgba(96,165,250,.95), rgba(167,139,250,.95));"
-      class="w-full justify-center bg-slate-900 text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(96,165,250,0.5)] rounded-lg px-4 py-2 font-extrabold text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
-      @click="onLoginAsGuest">
-      Log in as guest
     </base-button>
 
     <!-- Footer actions -->
