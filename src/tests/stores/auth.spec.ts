@@ -41,17 +41,6 @@ describe('auth store', () => {
     expect(store.isAuthenticated).toBe(false);
   });
 
-  it('loginAsDemo sets a demo user with expected fields and calls setUser', () => {
-    const store = useAuthStore();
-
-    store.loginAsDemo();
-
-    expect(store.user).not.toBeNull();
-    expect(store.user?.id).toBe('demo');
-    expect(store.user?.email).toBe('demo@plannance.app');
-    expect(store.isAuthenticated).toBe(true);
-  });
-
   it('setSession stores the access token and authenticated user', () => {
     const store = useAuthStore();
 

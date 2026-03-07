@@ -120,14 +120,6 @@ export const useAuthStore = defineStore('auth', () => {
     persistAccessToken(null);
   }
 
-  function loginAsDemo() {
-    user.value = {
-      id: 'demo',
-      name: 'Demo User',
-      email: 'demo@plannance.app',
-    };
-  }
-
   return {
     accessToken,
     user,
@@ -136,6 +128,5 @@ export const useAuthStore = defineStore('auth', () => {
     setUser,
     setSession,
     logout,
-    loginAsDemo,
   };
 });
