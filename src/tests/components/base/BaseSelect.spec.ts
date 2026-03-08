@@ -165,7 +165,7 @@ describe('BaseSelect', () => {
 
     const p = wrapper.get('#my-select-desc');
     expect(p.text()).toBe('Helpful text');
-    expect(p.classes()).toContain('text-slate-500');
+    expect(p.classes()).toContain('text-muted');
   });
 
   it('sets aria-invalid, error classes, and shows error message', () => {
@@ -176,11 +176,11 @@ describe('BaseSelect', () => {
     expect(select.attributes('aria-describedby')).toBe('my-select-desc');
 
     const cls = select.attributes('class') ?? '';
-    expect(cls).toContain('border-red-300');
+    expect(cls).toContain('border-danger-500');
 
     const p = wrapper.get('#my-select-desc');
     expect(p.text()).toBe('Required');
-    expect(p.classes()).toContain('text-red-600');
+    expect(p.classes()).toContain('text-danger-500');
   });
 
   it('adds leading icon styling (pl-10) and increases icon count', () => {

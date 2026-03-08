@@ -46,23 +46,23 @@ const uid = computed(() => props.id ?? `in_${Math.random().toString(16).slice(2)
 const hasError = computed(() => !!props.error);
 
 const sizeClassMap: Record<BaseInputSize, string> = {
-  sm: 'px-3 py-2 text-sm rounded-xl',
-  md: 'px-3.5 py-2.5 text-sm rounded-2xl',
-  lg: 'px-4 py-3 text-base rounded-2xl',
+  sm: 'px-3 py-2 text-sm rounded-input',
+  md: 'px-3.5 py-2.5 text-sm rounded-input',
+  lg: 'px-4 py-3 text-base rounded-input',
 };
 
 const sizeClass = computed(() => sizeClassMap[props.size]);
 
 const baseClass = computed(() => {
   const common =
-    'w-full border bg-white shadow-sm outline-none placeholder:text-slate-400 ' +
-    'transition focus:ring-2 focus:ring-slate-900/10 text-slate-900';
+    'w-full border bg-surface-input shadow-sm outline-none placeholder:text-placeholder ' +
+    'transition focus:ring-2 focus:ring-brand-300/30 text-fg';
 
-  const ok = 'border-slate-200 focus:border-slate-300';
-  const bad = 'border-rose-300 focus:border-rose-400 focus:ring-rose-500/10';
+  const ok = 'border-[--color-border-default] focus:border-brand-500';
+  const bad = 'border-danger-500 focus:border-danger-500 focus:ring-danger-500/20';
 
   const disabled =
-    'disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed';
+    'disabled:bg-surface-1 disabled:text-muted disabled:cursor-not-allowed';
 
   return [common, sizeClass.value, hasError.value ? bad : ok, disabled].join(' ');
 });
@@ -88,12 +88,12 @@ function onInput(e: Event) {
 
 <template>
   <div class="w-full">
-    <label v-if="label" :for="uid" class="mb-1.5 block text-sm font-medium text-slate-800">
+    <label v-if="label" :for="uid" class="mb-1.5 block text-sm font-semibold text-fg">
       {{ label }}
-      <span v-if="required" class="text-rose-500">*</span>
+      <span v-if="required" class="text-danger-500">*</span>
     </label>
 
-    <div class="group flex items-center gap-2 rounded-2xl border border-transparent" :class="{ 'bg-white': !disabled }">
+    <div class="group flex items-center gap-2 rounded-input border border-transparent" :class="{ 'bg-surface-input': !disabled }">
       <slot name="prefix" />
 
       <input :id="uid" :name="name" :type="type" :value="modelValue ?? ''" :placeholder="placeholder"
@@ -105,11 +105,11 @@ function onInput(e: Event) {
       <slot name="suffix" />
     </div>
 
-    <p v-if="showErrorMessage" :id="helpId" class="mt-1.5 text-sm text-rose-600">
+    <p v-if="showErrorMessage" :id="helpId" class="mt-1.5 text-sm text-danger-500">
       {{ errorMessage }}
     </p>
 
-    <p v-else-if="showHint" :id="helpId" class="mt-1.5 text-sm text-slate-500">
+    <p v-else-if="showHint" :id="helpId" class="mt-1.5 text-sm text-muted">
       {{ hint }}
     </p>
   </div>

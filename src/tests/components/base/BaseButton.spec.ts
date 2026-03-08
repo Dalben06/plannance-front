@@ -79,7 +79,7 @@ describe('BaseButton', () => {
     expect(wrapper.element.tagName.toLowerCase()).toBe('button');
 
     // variant: primary
-    expectClass(wrapper, 'bg-slate-900');
+    expectClass(wrapper, 'bg-brand-500');
     // size: md
     expectClass(wrapper, 'h-10');
     // label exists
@@ -92,9 +92,9 @@ describe('BaseButton', () => {
       slot: 'Continue',
     });
 
-    expectClass(wrapper, 'border-slate-200'); // secondary
+    expectClass(wrapper, 'border-[--color-border-default]'); // secondary
     expectClass(wrapper, 'h-11'); // lg
-    expectClass(wrapper, 'text-base'); // lg
+    expectClass(wrapper, 'text-lg'); // lg
   });
 
   it('adds w-full when block=true', () => {

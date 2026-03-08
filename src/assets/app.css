@@ -7,34 +7,59 @@
     @apply mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8;
   }
 
+  .pl-card {
+    @apply bg-surface-1 rounded-card shadow-card;
+  }
+  .pl-card-elevated {
+    @apply bg-surface-2 rounded-card shadow-card;
+  }
+  .pl-card-bordered {
+    @apply bg-surface-1 rounded-card border border-[--color-border-default];
+  }
+
 }
 @theme {
-  /* Colors (creates utilities like bg-bg, text-fg, from-brand-500, etc.) */
+  /* Backgrounds */
   --color-bg: rgb(11 18 32);
   --color-surface-1: rgb(16 24 39);
   --color-surface-2: rgb(20 30 48);
+  --color-surface-input: rgb(20 30 48);
+
+  /* Text */
   --color-fg: rgb(233 238 252);
   --color-muted: rgb(233 238 252 / 0.72);
+  --color-placeholder: rgb(166 166 166);
 
-  --color-brand-500: rgb(96 165 250);
+  /* Borders */
+  --color-border-default: rgb(216 216 216 / 0.20);
+
+  /* Brand — Figma blues */
+  --color-brand-500: rgb(67 121 238);
+  --color-brand-400: rgb(72 128 255);
+  --color-brand-300: rgb(90 140 255);
+
+  /* Accent */
   --color-violet-500: rgb(167 139 250);
   --color-accent-500: rgb(34 211 238);
 
-  --color-success-500: rgb(34 197 94);
-  --color-warning-500: rgb(245 158 11);
-  --color-danger-500: rgb(251 113 133);
+  /* Semantic — Figma values */
+  --color-success-500: rgb(0 182 155);
+  --color-warning-500: rgb(98 38 239);
+  --color-danger-500: rgb(239 56 38);
 
-  /* Radius (creates rounded-card, rounded-pill, etc.) */
-  --radius-card: 24px;
+  /* Radius — Figma values */
+  --radius-card: 14px;
+  --radius-btn: 8px;
+  --radius-input: 8px;
+  --radius-badge: 4.5px;
   --radius-pill: 999px;
 
-  /* Shadows (creates shadow-card, shadow-soft, etc.) */
+  /* Shadows */
   --shadow-soft: 0 8px 24px rgb(0 0 0 / 0.25);
-  --shadow-card: 0 18px 60px rgb(0 0 0 / 0.35);
+  --shadow-card: 0px 9px 40px rgb(0 0 0 / 0.35);
 
-  /* Font */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter,
-    Arial, sans-serif;
+  /* Font — Nunito Sans */
+  --font-sans: 'Nunito Sans', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 
   /* Motion */
   --ease-smooth: cubic-bezier(.2, .8, .2, 1);

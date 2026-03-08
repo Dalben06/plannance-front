@@ -84,3 +84,34 @@ Tests live in `src/tests/` mirroring the `src/` structure. The test environment 
 Husky + lint-staged run automatically on commit:
 - `*.{ts,tsx,js,jsx,vue}` → `eslint --fix`
 - `*.{json,md,css,scss,html}` → `prettier --write`
+
+## Quality Gate
+
+After every file edit or write, always run the project quality checks automatically through hooks.
+
+Required checks:
+1. Format the codebase
+2. Run lint
+3. Run TypeScript validation with no emit
+
+Expected commands:
+- `npm run format`
+- `npm run lint`
+- `npx tsc --noEmit`
+
+If any check fails, inspect the output, fix the problem, and rerun the checks until they pass.
+
+## Sensitive Data Policy
+
+Never read, search, inspect, summarize, or expose secrets from sensitive files.
+
+Sensitive files include, but are not limited to:
+- `.env`
+- `.env.*`
+- `secrets/`
+- `credentials/`
+- private keys such as `id_rsa`, `id_ed25519`, `*.pem`
+- service account files
+- any file containing tokens, API keys, passwords, or certificates
+
+If access to one of these files is required, stop and ask for explicit user confirmation first.

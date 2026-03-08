@@ -3,3 +3,4 @@ export { default as BaseDatePicker } from './BaseDatePicker.vue';
 export { default as BaseModal } from './BaseModal.vue';
 export { default as BaseButton } from './BaseButton.vue';
 export { default as BaseSelect } from './BaseSelect.vue';
+export { default as BaseBadge } from './BaseBadge.vue';

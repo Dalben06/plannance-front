@@ -36,7 +36,7 @@ const SIZE_CLASS: Record<ModalSize, string> = {
 };
 
 const panelClass = computed(() => {
-  const base = 'w-[92vw] rounded-2xl bg-white shadow-xl border border-slate-200';
+  const base = 'w-[92vw] rounded-card bg-surface-1 shadow-xl border border-[--color-border-default]';
   return `${base} ${SIZE_CLASS[props.size]}`;
 });
 
@@ -100,13 +100,13 @@ onBeforeUnmount(() => {
             leave-active-class="transition duration-150 ease-in" leave-from-class="opacity-100 translate-y-0 scale-100"
             leave-to-class="opacity-0 translate-y-2 scale-[0.98]">
             <div v-if="modelValue" :class="panelClass" role="dialog" aria-modal="true">
-              <div class="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
+              <div class="flex items-start justify-between gap-3 p-5 border-b border-[--color-border-default]">
                 <div class="min-w-0">
                   <slot name="header" />
-                  <h3 v-if="title" class="text-lg font-semibold text-slate-900">
+                  <h3 v-if="title" class="text-lg font-semibold text-fg">
                     {{ title }}
                   </h3>
-                  <p v-if="description" class="mt-1 text-sm text-slate-600">
+                  <p v-if="description" class="mt-1 text-sm text-muted">
                     {{ description }}
                   </p>
                 </div>

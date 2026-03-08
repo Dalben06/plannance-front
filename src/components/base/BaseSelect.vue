@@ -63,17 +63,17 @@ const valueProxy = computed<SelectModelValue>({
 });
 
 const baseSelect =
-  'block w-full appearance-none bg-white text-slate-900 border shadow-sm ' +
-  'border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 ' +
-  'disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed';
+  'block w-full appearance-none bg-surface-input text-fg border shadow-sm ' +
+  'border-[--color-border-default] focus:outline-none focus:ring-2 focus:ring-brand-300/30 focus:border-brand-500 ' +
+  'disabled:bg-surface-1 disabled:text-muted disabled:cursor-not-allowed';
 
 const sizeClasses: Record<Size, string> = {
-  sm: 'h-9 text-sm rounded-xl px-3 pr-10',
-  md: 'h-10 text-sm rounded-2xl px-3.5 pr-10',
-  lg: 'h-11 text-base rounded-2xl px-4 pr-11',
+  sm: 'h-9 text-sm rounded-input px-3 pr-10',
+  md: 'h-10 text-sm rounded-input px-3.5 pr-10',
+  lg: 'h-11 text-base rounded-input px-4 pr-11',
 };
 
-const errorClasses = 'border-red-300 focus:ring-red-500 focus:border-red-500';
+const errorClasses = 'border-danger-500 focus:ring-danger-500/20 focus:border-danger-500';
 
 const selectClasses = computed(() =>
   [
@@ -90,15 +90,15 @@ const selectClasses = computed(() =>
 
 <template>
   <div class="w-full">
-    <label v-if="label" :for="inputId" class="mb-1.5 block text-sm font-medium text-slate-800">
+    <label v-if="label" :for="inputId" class="mb-1.5 block text-sm font-semibold text-fg">
       {{ label }}
-      <span v-if="required" class="text-red-600">*</span>
+      <span v-if="required" class="text-danger-500">*</span>
     </label>
 
     <div class="relative">
       <!-- Leading icon -->
       <div v-if="leadingIcon" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-        <component :is="leadingIcon" class="h-5 w-5 text-slate-400" aria-hidden="true" />
+        <component :is="leadingIcon" class="h-5 w-5 text-muted" aria-hidden="true" />
       </div>
 
       <select :id="inputId" v-model="valueProxy" :name="name" :disabled="disabled" :required="required"
@@ -119,11 +119,11 @@ const selectClasses = computed(() =>
 
       <!-- Chevron -->
       <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-        <ChevronUpDownIcon class="h-5 w-5 text-slate-400" aria-hidden="true" />
+        <ChevronUpDownIcon class="h-5 w-5 text-muted" aria-hidden="true" />
       </div>
     </div>
 
-    <p v-if="hasHelpText" :id="describedById" class="mt-1.5 text-sm" :class="error ? 'text-red-600' : 'text-slate-500'">
+    <p v-if="hasHelpText" :id="describedById" class="mt-1.5 text-sm" :class="error ? 'text-danger-500' : 'text-muted'">
       {{ helpText }}
     </p>
   </div>

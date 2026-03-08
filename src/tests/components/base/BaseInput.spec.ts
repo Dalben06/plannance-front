@@ -112,12 +112,12 @@ describe('BaseInput', () => {
       const cls = getInput(wrapper).attributes('class') ?? '';
       expect(cls).toContain('px-3');
       expect(cls).toContain('py-2');
-      expect(cls).toContain('rounded-xl');
+      expect(cls).toContain('rounded-input');
     });
 
-    it('removes bg-white from the group container when disabled', () => {
+    it('removes bg-surface-input from the group container when disabled', () => {
       const wrapper = mountBaseInput({ props: { disabled: true } });
-      expect(getGroup(wrapper).classes()).not.toContain('bg-white');
+      expect(getGroup(wrapper).classes()).not.toContain('bg-surface-input');
     });
   });
 

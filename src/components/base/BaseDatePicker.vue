@@ -114,64 +114,64 @@ function selectDate(day: Date): void {
 
 <template>
   <div class="relative w-full">
-    <label v-if="label" class="mb-1.5 block text-sm font-medium text-slate-800">
+    <label v-if="label" class="mb-1.5 block text-sm font-semibold text-fg">
       {{ label }}
-      <span v-if="required" class="text-rose-500">*</span>
+      <span v-if="required" class="text-danger-500">*</span>
     </label>
 
     <button data-testid="datepicker-trigger" type="button" class="w-full text-left" :disabled="disabled"
       @click="togglePopover">
-      <div class="flex items-center gap-2 rounded-2xl border bg-white px-3.5 py-2.5 text-sm shadow-sm transition
-               placeholder:text-slate-400 focus-within:ring-2 focus-within:ring-slate-900/10
-               disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed"
-        :class="[error ? 'border-rose-300' : 'border-slate-200']">
-        <CalendarIcon class="h-5 w-5 text-slate-500" />
-        <span class="flex-1 truncate" :class="inputLabel ? 'text-slate-900' : 'text-slate-400'">
+      <div class="flex items-center gap-2 rounded-input border bg-surface-input px-3.5 py-2.5 text-sm shadow-sm transition
+               placeholder:text-placeholder focus-within:ring-2 focus-within:ring-brand-300/30
+               disabled:bg-surface-1 disabled:text-muted disabled:cursor-not-allowed"
+        :class="[error ? 'border-danger-500' : 'border-[--color-border-default]']">
+        <CalendarIcon class="h-5 w-5 text-muted" />
+        <span class="flex-1 truncate" :class="inputLabel ? 'text-fg' : 'text-placeholder'">
           {{ inputLabel || placeholder }}
         </span>
-        <span class="text-slate-500" aria-hidden="true">▾</span>
+        <span class="text-muted" aria-hidden="true">▾</span>
       </div>
     </button>
 
-    <p v-if="error && typeof error === 'string'" class="mt-1.5 text-sm text-rose-600">
+    <p v-if="error && typeof error === 'string'" class="mt-1.5 text-sm text-danger-500">
       {{ error }}
     </p>
-    <p v-else-if="hint" class="mt-1.5 text-sm text-slate-500">
+    <p v-else-if="hint" class="mt-1.5 text-sm text-muted">
       {{ hint }}
     </p>
 
     <!-- Popover -->
     <div v-if="isPopoverOpen" data-testid="datepicker-popover"
-      class="absolute z-40 mt-2 w-full max-w-sm rounded-2xl border border-slate-200 bg-white shadow-xl">
-      <div class="flex items-center justify-between gap-2 p-3 border-b border-slate-200">
+      class="absolute z-40 mt-2 w-full max-w-sm rounded-input border border-[--color-border-default] bg-surface-1 shadow-xl">
+      <div class="flex items-center justify-between gap-2 p-3 border-b border-[--color-border-default]">
         <button data-testid="datepicker-prev" type="button"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-50"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-btn border border-[--color-border-default] hover:bg-surface-2"
           @click="goToPreviousMonth">
           <ChevronLeftIcon class="h-5 w-5" />
         </button>
 
-        <div data-testid="datepicker-month-title" class="text-sm font-semibold text-slate-900">
+        <div data-testid="datepicker-month-title" class="text-sm font-semibold text-fg">
           {{ monthLabel }}
         </div>
 
         <button data-testid="datepicker-next" type="button"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-50"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-btn border border-[--color-border-default] hover:bg-surface-2"
           @click="goToNextMonth">
           <ChevronRightIcon class="h-5 w-5" />
         </button>
       </div>
 
       <div class="p-3">
-        <div class="grid grid-cols-7 gap-1 text-xs text-slate-500 mb-2">
+        <div class="grid grid-cols-7 gap-1 text-xs text-muted mb-2">
           <div v-for="d in weekdayLabels" :key="d" class="text-center py-1">{{ d }}</div>
         </div>
 
         <div class="grid grid-cols-7 gap-1">
           <button v-for="day in calendarDays" :key="formatIsoDate(day)" type="button"
-            class="h-9 w-9 rounded-xl text-sm transition" :data-date="formatIsoDate(day)" :class="[
-              day.getMonth() === viewMonth.getMonth() ? 'text-slate-900' : 'text-slate-400',
-              isSameCalendarDay(day, today) ? 'ring-1 ring-slate-900/15' : '',
-              selectedDay && isSameCalendarDay(day, selectedDay) ? 'bg-slate-900 text-white' : 'hover:bg-slate-100',
+            class="h-9 w-9 rounded-btn text-sm transition" :data-date="formatIsoDate(day)" :class="[
+              day.getMonth() === viewMonth.getMonth() ? 'text-fg' : 'text-placeholder',
+              isSameCalendarDay(day, today) ? 'ring-1 ring-brand-500/40' : '',
+              selectedDay && isSameCalendarDay(day, selectedDay) ? 'bg-brand-500 text-white' : 'hover:bg-surface-2',
               !isDateSelectable(day) ? 'opacity-40 pointer-events-none' : '',
             ]" @click="selectDate(day)">
             {{ day.getDate() }}
@@ -180,7 +180,7 @@ function selectDate(day: Date): void {
 
         <div class="mt-3 flex justify-end">
           <button data-testid="datepicker-close" type="button"
-            class="rounded-xl border border-slate-200 px-3 py-2 text-sm hover:bg-slate-50" @click="closePopover">
+            class="rounded-btn border border-[--color-border-default] px-3 py-2 text-sm hover:bg-surface-2" @click="closePopover">
             Close
           </button>
         </div>
